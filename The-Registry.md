@@ -17,8 +17,6 @@ Custom item or block classes work fine with this system, because `SimpleItem` an
 The `SimpleBlock` has additional parameters that can be called similarly to `FabricBlockSettings`. The current parameters are:
 - `.defaultBlockstate()` generates a default block state that points to your block model.
 - `.defaultLootTable()` generates a default loot table that makes the block drop itself.
-- `.blockItemModel();` generates a block item model that displays the block model.
-- `.textureItemModel();` generates a block item model that displays a texture.
 
 Keep in mind these parameters use your block's id to work.
 
