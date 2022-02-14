@@ -9,10 +9,10 @@ The first step is to declare your blocks and/or items.
 ```
 Then, initialize them in your `ModInitializer` or in their own function called when you want them to be registered.
 ```java
-  exampleItem = new SimpleItem(ID("example_item"), new FabricItemSettings().group(ItemGroup.MISC));
-  exampleBlock = new SimpleBlock(ID("featherlib_block"), FabricBlockSettings.of(Material.STONE), new FabricItemSettings().group(ItemGroup.BUILDING_BLOCKS));
+exampleItem = new SimpleItem(new Identifier("modid", "example_item"), new Item(new FabricItemSettings().group(ItemGroup.MISC)));
+exampleBlock = new SimpleBlock(new Identifier("modid", "example_block"), new Block(FabricBlockSettings.of(Material.STONE))).withItem(SimpleBlock.ItemModel.BLOCK, (block) -> new BlockItem(block, new FabricItemSettings().group(ItemGroup.BUILDING_BLOCKS)));
 ```
-The `SimpleItem` class has an alternate constructor to add a tooltip. You can use this instead of having to create an item class.
+Custom item or block classes work fine with this system, because `SimpleItem` and `SimpleBlock` *contain* the item and block classes, not extend them.
 
 The `SimpleBlock` has additional parameters that can be called similarly to `FabricBlockSettings`. The current parameters are:
 - `.defaultBlockstate()` generates a default block state that points to your block model.
@@ -30,12 +30,12 @@ public class ExampleItemRegistry {
     public static SimpleItem exampleItem;
 
     public static void register() {
-        exampleItem = new SimpleItem(ID("example_item"), new FabricItemSettings().group(ItemGroup.MISC));
+        exampleItem = new SimpleItem(ID("example_item"), new Item(new FabricItemSettings().group(ItemGroup.MISC)));
     }
 
-    private static ID ID(String id) {
+    private static Identifier ID(String id) {
         // Your mod ID here
-        return new ID(FeatherLib.MOD_ID, id);
+        return new Identifier(FeatherLib.MOD_ID, id);
     }
 }
 ```
@@ -50,13 +50,12 @@ public class ExampleBlockRegistry {
         firstBlock = new SimpleBlock(ID("first_block"))
 
         // Creates a block WITH a block item
-        secondBlock = new SimpleBlock(ID("second_block"), FabricBlockSettings.of(Material.STONE), new FabricItemSettings().group(ItemGroup.BUILDING_BLOCKS));
+        secondBlock = new SimpleBlock(ID("second_block"), new Block(FabricBlockSettings.of(Material.STONE))).withItem(SimpleBlock.ItemModel.BLOCK, (block) -> new BlockItem(block, new FabricItemSettings().group(ItemGroup.BUILDING_BLOCKS)));
 
         // Creates a block that has some default assets generated (and a block item)
-        thirdBlock = new SimpleBlock(ID("third_block"), FabricBlockSettings.of(Material.STONE), new FabricItemSettings().group(ItemGroup.BUILDING_BLOCKS))
+        thirdBlock = new SimpleBlock(ID("third_block"), new Block(FabricBlockSettings.of(Material.STONE))).withItem(SimpleBlock.ItemModel.BLOCK, (block) -> new BlockItem(block, new FabricItemSettings().group(ItemGroup.BUILDING_BLOCKS)))
             .defaultBlockstate()
-            .defaultLootTable()
-            .blockItemModel();
+            .defaultLootTable();
     }
 
     private static ID ID(String id) {
