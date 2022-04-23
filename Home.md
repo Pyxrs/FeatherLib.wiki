@@ -16,6 +16,3 @@ dependencies {
     include modImplementation("curse.maven:simplylib-525225:3764396")
 }
 ```
-
-## Documentation:
-Please see the [wiki](https://github.com/SimplyCmd/FeatherLib/wiki) for information on how to use this library.
